@@ -36,7 +36,7 @@
     "format": "npx @biomejs/biome format --write"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.8",
+    "@biomejs/biome": "^2.6.10",
     "tsup": "^9.0.0",
     "typescript": "^7.0.2"
   },
