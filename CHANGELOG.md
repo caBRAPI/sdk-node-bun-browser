@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.1] - 2026-12-15
+
+### Fixed
+- Pinned `typescript` to `^6.0.3` for `tsup` / `rollup-plugin-dts` compatibility during build and publish.
+
 ## [1.1.0] - 2026-12-15
 
 ### Added
