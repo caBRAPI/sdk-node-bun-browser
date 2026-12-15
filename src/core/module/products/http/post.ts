@@ -6,10 +6,6 @@ export async function createProduct(
   storeId: string,
   input: CreateProductInput,
 ): Promise<CreateProductResponse> {
-  if (!core.isPrivate()) {
-    throw new Error("Método privado disponível apenas no backend.");
-  }
-
   const { data } = await core.http.post<CreateProductResponse>(
     `/stores/${storeId}/products`,
     input,

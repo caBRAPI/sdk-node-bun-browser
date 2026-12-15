@@ -44,10 +44,6 @@ export async function upsertPage(
   core: CoreClient,
   input: PageUpsertInput,
 ): Promise<{ status: boolean; code: string }> {
-  if (!core.isPrivate()) {
-    throw new Error("Método privado disponível apenas no backend.");
-  }
-
   const { data } = await core.http.put<PageUpsertResponse>(
     `/pages/${input.domain}`,
     {

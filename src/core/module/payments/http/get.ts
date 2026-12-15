@@ -6,10 +6,6 @@ export async function getPayments(
   storeId: string,
   input: GetPaymentsInput = {},
 ): Promise<GetPaymentsResponse> {
-  if (!core.isPrivate()) {
-    throw new Error("Método privado disponível apenas no backend.");
-  }
-
   const { data } = await core.http.get<GetPaymentsResponse>(
     `/stores/${storeId}/payments`,
     {

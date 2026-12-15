@@ -6,10 +6,6 @@ export async function createWebhook(
   storeId: string,
   input: CreateWebhookInput,
 ): Promise<CreateWebhookResponse> {
-  if (!core.isPrivate()) {
-    throw new Error("Método privado disponível apenas no backend.");
-  }
-
   const { data } = await core.http.post<CreateWebhookResponse>(
     `/stores/${storeId}/webhooks`,
     input,

@@ -6,10 +6,6 @@ export async function reorderProducts(
   storeId: string,
   productIds: string[],
 ): Promise<ReorderProductsResponse> {
-  if (!core.isPrivate()) {
-    throw new Error("Método privado disponível apenas no backend.");
-  }
-
   const { data } = await core.http.put<ReorderProductsResponse>(
     `/stores/${storeId}/products/reorder`,
     { productIds },

@@ -6,10 +6,6 @@ export async function createCategory(
   storeId: string,
   input: CreateCategoryInput,
 ): Promise<CreateCategoryResponse> {
-  if (!core.isPrivate()) {
-    throw new Error("Método privado disponível apenas no backend.");
-  }
-
   const { data } = await core.http.post<CreateCategoryResponse>(
     `/stores/${storeId}/categories`,
     input,

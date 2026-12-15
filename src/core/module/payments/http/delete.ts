@@ -6,10 +6,6 @@ export async function deletePayment(
   storeId: string,
   paymentId: string,
 ): Promise<DeletePaymentResponse> {
-  if (!core.isPrivate()) {
-    throw new Error("Método privado disponível apenas no backend.");
-  }
-
   const { data } = await core.http.delete<DeletePaymentResponse>(
     `/stores/${storeId}/payments/${paymentId}`,
   );

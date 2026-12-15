@@ -6,10 +6,6 @@ export async function deleteCoupon(
   storeId: string,
   couponId: string,
 ): Promise<DeleteCouponResponse> {
-  if (!core.isPrivate()) {
-    throw new Error("Método privado disponível apenas no backend.");
-  }
-
   const { data } = await core.http.delete<DeleteCouponResponse>(
     `/stores/${storeId}/coupons/${couponId}`,
   );

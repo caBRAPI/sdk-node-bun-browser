@@ -6,10 +6,6 @@ export async function getCouponById(
   storeId: string,
   couponId: string,
 ): Promise<GetCouponByIdResponse> {
-  if (!core.isPrivate()) {
-    throw new Error("Método privado disponível apenas no backend.");
-  }
-
   const { data } = await core.http.get<GetCouponByIdResponse>(
     `/stores/${storeId}/coupons/uuid/${couponId}`,
   );
