@@ -6,10 +6,6 @@ export async function deleteWebhook(
   storeId: string,
   input: DeleteWebhookInput,
 ): Promise<DeleteWebhookResponse> {
-  if (!core.isPrivate()) {
-    throw new Error("Método privado disponível apenas no backend.");
-  }
-
   const { data } = await core.http.delete<DeleteWebhookResponse>(
     `/stores/${storeId}/webhooks`,
     {

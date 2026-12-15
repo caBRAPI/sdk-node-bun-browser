@@ -7,7 +7,7 @@ import { CoreClient, caBRAPI } from "../../dist/index.js";
 // import { caBRAPI, CoreClient } from 'https://cdn.jsdelivr.net/npm/@cabrapi/sdk/dist/index.js';
 
 const client = new caBRAPI(
-  new CoreClient.Options(CoreClient.Mode.PRIVATE)
+  new CoreClient.Options()
     .apiKey(process.env.CABRAPI_KEY)
     .baseURL("http://localhost:3000"),
 );

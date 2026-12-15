@@ -30,10 +30,6 @@ export async function deletePage(
   core: CoreClient,
   domain: string,
 ): Promise<{ status: boolean; code: string }> {
-  if (!core.isPrivate()) {
-    throw new Error("Método privado disponível apenas no backend.");
-  }
-
   const { data } = await core.http.delete<DeletePageResponse>(
     `/pages/${domain}`,
   );

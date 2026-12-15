@@ -1,8 +1,4 @@
-import {
-  type ClientMode,
-  CoreClient,
-  type CoreClientOptions,
-} from "./core/client";
+import { CoreClient, CoreClientOptions } from "./core/client";
 import { Categories } from "./core/module/categories/index";
 import { Coupons } from "./core/module/coupons/index";
 import { Pages } from "./core/module/pages/index";
@@ -14,7 +10,7 @@ import { Webhooks } from "./core/module/webhooks/index";
 /**
  * Re-exporta núcleo do cliente (builder e tipos)
  */
-export { type ClientMode, CoreClient, type CoreClientOptions };
+export { CoreClient, type CoreClientOptions };
 
 /**
  * SDK principal da caBRAPI
@@ -28,8 +24,10 @@ export class caBRAPI {
   public stores: Stores;
   public webhooks: Webhooks;
 
-  constructor(options: CoreClientOptions) {
-    const core = new CoreClient(options);
+  constructor(options: CoreClientOptions | string = new CoreClientOptions()) {
+    const resolved =
+      typeof options === "string" ? new CoreClientOptions(options) : options;
+    const core = new CoreClient(resolved);
 
     this.categories = new Categories(core);
     this.coupons = new Coupons(core);

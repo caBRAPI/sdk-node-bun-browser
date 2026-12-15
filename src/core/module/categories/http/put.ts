@@ -7,10 +7,6 @@ export async function updateCategory(
   categoryId: string,
   input: UpdateCategoryInput,
 ): Promise<UpdateCategoryResponse> {
-  if (!core.isPrivate()) {
-    throw new Error("Método privado disponível apenas no backend.");
-  }
-
   const { data } = await core.http.put<UpdateCategoryResponse>(
     `/stores/${storeId}/categories/${categoryId}`,
     input,

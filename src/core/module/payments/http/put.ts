@@ -7,10 +7,6 @@ export async function updatePayment(
   paymentId: string,
   input: UpdatePaymentInput,
 ): Promise<UpdatePaymentResponse> {
-  if (!core.isPrivate()) {
-    throw new Error("Método privado disponível apenas no backend.");
-  }
-
   const { data } = await core.http.put<UpdatePaymentResponse>(
     `/stores/${storeId}/payments/${paymentId}`,
     input,
