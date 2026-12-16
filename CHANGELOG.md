@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Security
+- Restricted `createAxios` (`src/core/http.ts`) to only attach the `Authorization` header when the target URL host matches `baseURL`, preventing API key leakage to third-party hosts.
+
 ## [1.1.1] - 2026-12-15
 
 ### Fixed

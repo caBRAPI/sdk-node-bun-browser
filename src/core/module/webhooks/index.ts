@@ -75,8 +75,8 @@ export class Webhooks {
   /**
    * Descriptografa e valida o payload recebido no webhook de assinatura.
    *
-   * Espera um payload no formato `iv:encrypted` (ambos em base64), criptografado
-   * com AES-256-CBC usando a chave informada.
+   * Espera um payload no formato `iv:ciphertext:tag` (todos em base64),
+   * criptografado com AES-256-GCM usando a chave informada.
    */
   async decrypty(
     secret: string,
@@ -90,13 +90,23 @@ export class Webhooks {
       throw new Error("INVALID_PAYLOAD_FORMAT");
     }
 
-    const [ivB64, encrypted] = payload.split(":");
-    if (!ivB64 || !encrypted) {
+    const parts = payload.split(":");
+    if (parts.length !== 3 || !parts[0] || !parts[1] || !parts[2]) {
       throw new Error("INVALID_PAYLOAD_FORMAT");
     }
 
-    const iv = base64ToBytes(ivB64);
-    const encryptedBytes = base64ToBytes(encrypted);
+    const iv = base64ToBytes(parts[0]);
+    const ciphertextBytes = base64ToBytes(parts[1]);
+    const tagBytes = base64ToBytes(parts[2]);
+
+    if (iv.length !== 12 || tagBytes.length !== 16) {
+      throw new Error("INVALID_PAYLOAD_FORMAT");
+    }
+
+    const combined = new Uint8Array(ciphertextBytes.length + tagBytes.length);
+    combined.set(ciphertextBytes, 0);
+    combined.set(tagBytes, ciphertextBytes.length);
+
     const secretBytes = new TextEncoder().encode(secret);
 
     const keyHash = await globalThis.crypto.subtle.digest(
@@ -106,14 +116,14 @@ export class Webhooks {
     const cryptoKey = await globalThis.crypto.subtle.importKey(
       "raw",
       keyHash,
-      { name: "AES-CBC" },
+      { name: "AES-GCM" },
       false,
       ["decrypt"],
     );
     const decryptedBuffer = await globalThis.crypto.subtle.decrypt(
-      { name: "AES-CBC", iv: toArrayBuffer(iv) },
+      { name: "AES-GCM", iv: toArrayBuffer(iv), tagLength: 128 },
       cryptoKey,
-      toArrayBuffer(encryptedBytes),
+      toArrayBuffer(combined),
     );
     const decrypted = new TextDecoder().decode(decryptedBuffer);
 

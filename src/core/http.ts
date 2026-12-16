@@ -75,7 +75,17 @@ export function createAxios(cfg: AxiosConfig = {}) {
       ...(conf.headers || {}),
     };
 
-    if (cfg.apiKey) headers.Authorization = `${cfg.apiKey}`;
+    if (cfg.apiKey) {
+      try {
+        const targetHost = new URL(url).host.toLowerCase();
+        const baseHost = new URL(baseURL).host.toLowerCase();
+        if (targetHost === baseHost) {
+          headers.Authorization = `${cfg.apiKey}`;
+        }
+      } catch {
+        // Invalid URL; do not attach Authorization header
+      }
+    }
 
     const controller = new AbortController();
     const to = conf.timeout ?? timeout;
