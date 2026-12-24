@@ -37,7 +37,7 @@
     "test": "npm run build && node --test tests/*.test.mjs"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.11",
+    "@biomejs/biome": "^2.6.12",
     "tsup": "^9.0.0",
     "typescript": "^6.0.3"
   },

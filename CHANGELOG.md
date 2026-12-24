@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [24.12.2026]
+
+### Changed
+
+- Updated `@biomejs/biome` from `2.6.11` to `2.6.12`.
+
 ## [16.12.2026] - 1.2.0
 
 ### Added
