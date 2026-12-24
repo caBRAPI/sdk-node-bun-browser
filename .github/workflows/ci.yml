@@ -2,11 +2,17 @@ name: CI/CD Pipeline
 
 on:
   push:
-    branches: ["main"]
+    branches: ["latest"]
+    paths-ignore:
+      - "*.md"
+      - "LICENSE"
+      - "CHANGELOG.md"
+      - ".gitignore"
+  pull_request:
 
 concurrency:
-  group: ci-main
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/latest' }}
 
 permissions:
   contents: read
