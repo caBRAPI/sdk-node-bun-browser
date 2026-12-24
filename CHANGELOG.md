@@ -6,6 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 
+- Updated GitHub Actions CI (`.github/workflows/ci.yml`) to trigger on `latest` and `pull_request` with `paths-ignore` and branch-scoped `concurrency`.
 - Updated `@biomejs/biome` from `2.6.11` to `2.6.12`.
 
 ## [16.12.2026] - 1.2.0
