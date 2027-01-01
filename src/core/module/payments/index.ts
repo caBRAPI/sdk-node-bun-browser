@@ -25,19 +25,10 @@ export type PaymentCreateGateway =
   | "ASAAS_ORDER_BOLETO";
 
 export type PaymentShipmentStatus =
-  | "PENDING"
-  | "PREPARING"
-  | "SHIPPED"
-  | "DELIVERED"
-  | "RETURNED"
-  | "CANCELLED";
+  "PENDING" | "PREPARING" | "SHIPPED" | "DELIVERED" | "RETURNED" | "CANCELLED";
 
 export type PaymentSortBy =
-  | "createdAt"
-  | "updatedAt"
-  | "price"
-  | "name"
-  | "email";
+  "createdAt" | "updatedAt" | "price" | "name" | "email";
 export type PaymentSortOrder = "asc" | "desc";
 
 export type Payment = {

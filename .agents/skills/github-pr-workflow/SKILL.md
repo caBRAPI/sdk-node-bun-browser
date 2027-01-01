@@ -1,4 +1,5 @@
 ---
+
 name: github-pr-workflow
 description: GitHub Pull Request and merge workflow for caBRAPI repositories. Use whenever making changes so nothing is committed directly to the default branch.
 ---
@@ -6,6 +7,7 @@ description: GitHub Pull Request and merge workflow for caBRAPI repositories. Us
 # GitHub PR & Merge Workflow
 
 1. **Create a feature branch from `latest`:**
+
    ```bash
    git checkout latest
    git pull origin latest
@@ -15,6 +17,7 @@ description: GitHub Pull Request and merge workflow for caBRAPI repositories. Us
 2. **Validate changes locally** (tests, lint, formatting, build) before pushing.
 
 3. **Commit with Conventional Commits:**
+
    ```bash
    git add -A
    git commit -m "<type>: <clear description>"
@@ -22,6 +25,7 @@ description: GitHub Pull Request and merge workflow for caBRAPI repositories. Us
    ```
 
 4. **Open a Pull Request to `latest`:**
+
    ```bash
    gh pr create \
      --base latest \
@@ -31,6 +35,7 @@ description: GitHub Pull Request and merge workflow for caBRAPI repositories. Us
    ```
 
 5. **Merge and clean up:**
+
    ```bash
    gh pr merge <pr-number> --squash --delete-branch
    git checkout latest
@@ -38,6 +43,7 @@ description: GitHub Pull Request and merge workflow for caBRAPI repositories. Us
    ```
 
 6. **Close/link any related issue** (if not auto-closed by `Closes #n`):
+
    ```bash
    gh issue close <issue-number> --comment "Concluído via PR #<pr-number>."
    ```
