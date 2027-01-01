@@ -1,34 +1,82 @@
-# @caBRAPI/sdk-node-bun-browser
+<div align="center">
+  <h1>@cabrapi/sdk</h1>
+  <p>Official, zero-dependency TypeScript SDK for caBRAPI across Node.js, Bun, and Browser environments.</p>
 
-## 📋 Overview
+  <p>
+    <a href="https://www.npmjs.com/package/@cabrapi/sdk">
+      <img src="https://img.shields.io/badge/npm-@cabrapi%2Fsdk%20v1.2.0-cb3837?logo=npm&logoColor=white" alt="npm @cabrapi/sdk" />
+    </a>
+    <img src="https://img.shields.io/badge/Node.js-%3E%3D22.18.0-339933?logo=nodedotjs&logoColor=white" alt="Node.js >= 22.18.0" />
+    <img src="https://img.shields.io/badge/TypeScript-Native-3178c6?logo=typescript&logoColor=white" alt="TypeScript Native" />
+    <img src="https://img.shields.io/badge/Format-ESM%20%7C%20CJS-0ea5e9" alt="ESM | CJS" />
+    <a href="https://opensource.org/licenses/Apache-2.0">
+      <img src="https://img.shields.io/badge/License-Apache%202.0-22d3ee" alt="Apache 2.0 License" />
+    </a>
+  </p>
+</div>
 
-The `@cabrapi/sdk` provides a unified and typed interface for communicating with the caBRAPI services across Node.js, Bun, and Browser environments.
+## Table of Contents
 
-## 📦 Installation
+- [Overview & Architecture](#overview--architecture)
+- [Installation](#installation)
+- [Usage](#usage)
+- [Configuration](#configuration)
+- [Available Modules](#available-modules)
+- [Requirements](#requirements)
+- [Development & Build](#development--build)
+- [License](#license)
+
+## Overview & Architecture
+
+`@cabrapi/sdk` provides a unified, strongly typed interface for communicating with **caBRAPI** services across **Node.js**, **Bun**, and modern **Browsers**. It ships dual ESM/CJS bundles with full TypeScript definitions and zero runtime dependencies.
+
+```mermaid
+flowchart LR
+    Runtime[Node.js · Bun · Browser] --> Client[caBRAPI Client]
+    Client --> Core[CoreClient<br/>Auth &amp; Fetch Transport]
+    Core --> Modules[Resource Modules<br/>stores · products · categories<br/>coupons · affiliates · payments<br/>pages · webhooks]
+    Modules -->|HTTPS / JSON| API[caBRAPI API<br/>api.cabrapi.com.br]
+```
+
+## Installation
+
+### Package Manager
 
 ```bash
 npm install @cabrapi/sdk
 ```
 
-## 🚀 Usage
+### CDN (Browser ESM)
 
-### With API key
+Use directly in the browser without build tools:
+
+```html
+<script type="module">
+  import { caBRAPI } from "https://cdn.jsdelivr.net/npm/@cabrapi/sdk/dist/index.js";
+
+  const client = new caBRAPI();
+</script>
+```
+
+## Usage
+
+### Initialize with API Key
 
 ```typescript
 import { caBRAPI, CoreClient } from "@cabrapi/sdk";
 
 // Shorthand
-const client = new caBRAPI("SUA_API_KEY");
+const client = new caBRAPI("YOUR_API_KEY");
 
 // Or with CoreClient.Options
 const clientWithOptions = new caBRAPI(
   new CoreClient.Options()
-    .apiKey("SUA_API_KEY")
+    .apiKey("YOUR_API_KEY")
     .baseURL("https://api.cabrapi.com.br"),
 );
 ```
 
-### Without API key (public endpoints)
+### Initialize without API Key (Public Endpoints)
 
 ```typescript
 import { caBRAPI } from "@cabrapi/sdk";
@@ -36,12 +84,12 @@ import { caBRAPI } from "@cabrapi/sdk";
 const client = new caBRAPI();
 ```
 
-### Affiliates
+### Affiliates Example
 
 ```typescript
 import { caBRAPI } from "@cabrapi/sdk";
 
-const client = new caBRAPI("SUA_API_KEY");
+const client = new caBRAPI("YOUR_API_KEY");
 const storeId = "store-uuid";
 
 // List affiliates with filters, pagination, and optional statistics/metrics
@@ -86,32 +134,56 @@ const publicClient = new caBRAPI();
 await publicClient.affiliates.trackClick(storeId, { ref: "maria-silva" });
 ```
 
-### ☁️ CDN
+## Configuration
 
-> Use directly in the browser without build tools.
+### `CoreClient.Options` Builder
 
-```html
-<script type="module">
-  import { caBRAPI } from 'https://cdn.jsdelivr.net/npm/@cabrapi/sdk/dist/index.js';
+| Method | Description |
+| :--- | :--- |
+| `new CoreClient.Options(apiKey?)` | Creates a client options instance with an optional API key |
+| `.apiKey(key)` | Sets the API key used for authenticated requests |
+| `.baseURL(url)` | Overrides the default API base URL (e.g., for local development) |
 
-  const client = new caBRAPI();
-</script>
+## Available Modules
+
+| Module | Property | Class |
+| :--- | :--- | :--- |
+| **Stores** | `client.stores` | `Stores` |
+| **Products** | `client.products` | `Products` |
+| **Categories** | `client.categories` | `Categories` |
+| **Coupons** | `client.coupons` | `Coupons` |
+| **Affiliates** | `client.affiliates` | `Affiliates` |
+| **Payments** | `client.payments` | `Payments` |
+| **Pages** | `client.pages` | `Pages` |
+| **Webhooks** | `client.webhooks` | `Webhooks` |
+
+## Requirements
+
+| Environment | Version |
+| :--- | :--- |
+| **Node.js** | `>= 22.18.0` |
+| **Browsers** | ES2020+ |
+| **TypeScript** | Native support |
+
+## Development & Build
+
+```bash
+git clone https://github.com/caBRAPI/sdk-node-bun-browser.git
+cd sdk-node-bun-browser
+npm install
 ```
 
-## ⚙️ Configuration
+### Scripts
 
-### Options builder
+| Command | Description |
+| :--- | :--- |
+| `npm run build` | Builds ESM, CJS, and `.d.ts` outputs via `tsdown` |
+| `npm run dev` | Watches source files and rebuilds automatically |
+| `npm run test` | Builds the package and runs `node --test tests/*.test.mjs` |
+| `npm run check` | Runs Biome lint and format checks with auto-fix |
+| `npm run lint` | Runs Biome linter with auto-fix |
+| `npm run format` | Formats source files with Biome |
 
-| Method                            | Description                                          |
-| --------------------------------- | ---------------------------------------------------- |
-| `new CoreClient.Options(apiKey?)` | Creates a client options instance (optional API key) |
-| `.apiKey('...')`                  | 🔑 API key for authenticated requests                |
-| `.baseURL('...')`                 | Custom base URL (e.g., local environment)            |
+## License
 
-## 📌 Requirements
-
-| Environment    | Version           |
-| -------------- | ----------------- |
-| **Node.js**    | `>= 22.18.0`      |
-| **Browsers**   | ES2020+           |
-| **TypeScript** | Native support ✅ |
+This project is licensed under the **Apache License 2.0**. See [LICENSE](LICENSE) for details.
